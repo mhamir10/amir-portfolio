@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div id="header">
+    <div class="container">
+        <nav>
+            <img src="images/logo.png" alt="Logo" class="logo">
+                <ul>
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+        </nav>
+        <div class="header-text">
+            <p>Code. Create. Innovate.</p>
+            <h1>Hi, I'm <span>Kazi Amir Hamza,</span> <br>Turning Ideas into Digital Reality </h1>
+            
+        </div>
+    </div>
+</div>
+<div id="about">
+    <div class="container">
+        <div class="row">
+            <div class="about-col-1">
+                <img src="images/me.jpeg" alt="User Image">
+            </div>
+            <div class="about-col-2">
+                <h1 class="sub-title">About Me</h1>
+                <p>a passionate Computer Science student with a strong interest in software and web development. 
+                    I enjoy transforming ideas into functional and user-friendly digital solutions through clean and efficient code.
+                     My academic journey has helped me build a solid foundation in programming, problem-solving, and modern development tools. 
+                     I continuously improve my skills by working on real-world projects and exploring new technologies. I am motivated to grow 
+                     as a professional developer and contribute to innovative and impactful digital experiences.</p>
+                     <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('skills')" data-tab="skills">Skills</p>
+                        <p class="tab-links" onclick="opentab('experience')" data-tab="experience">Experience</p>
+                        <p class="tab-links" onclick="opentab('education')" data-tab="education">Education</p>
+                     </div>
+                    <div class="tab-contents active-tab" id="skills">
+    
+    <h2 class="skills-main-title">Skills</h2>
+
+    <div class="skills-container">
+
+        <!-- Technical Skills -->
+        <div class="skill-box">
+            <h3>Technical Skills</h3>
+            <ul>
+                <li>Web Development</li>
+                <li>Machine Learning</li>
+                <li>Python</li>
+                <li>Java</li>
+                <li>C++</li>
+            </ul>
+        </div>
+
+        <!-- Additional Skills -->
+        <div class="skill-box">
+            <h3>Additional Skills</h3>
+            <ul>
+                <li>Communication</li>
+                <li>Leadership</li>
+            </ul>
+        </div>
+    </div>
+</div>
+                    
+                     <div class="tab-contents" id="experience">
+                        <ul>
+                            <li class="tab-content active-tab" id="experience">
+                                <p><strong>Game Development Intern</strong> - Battery Low Interactive LTD. 
+                                    (January-2026 - March-2026)</p>                              
+                            </li>
+                        </ul>
+                     </div>
+                        <div class="tab-contents" id="education">
+                            <ul>
+                                <li class="tab-content active-tab" id="education">
+                                    <p><strong>Computer Science & Engineering</strong> - Green University of Bangladesh(2022 - Present)</p>
+                                    <p><strong>GPA:</strong> 3.10/4.00</p>
+                                    <p><strong>Higher Secondary School</strong>- Bangladesh Gas Fields School & College (2020 - 2021)</p>
+                                    <p><strong>GPA:</strong> 5.00/5.00</p>                              
+                                </li>
+                               
+                            </ul>
+            </div>
+        </div>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; margin: 40px 0;">
+    <a href="more.html" style="display: inline-block; padding: 14px 30px; background: #ff004f; color: white; text-decoration: none; border-radius: 30px; font-size: 18px; font-weight: 600; border: none; cursor: pointer; transition: background 0.3s;">See More About My Personal Info</a>
+</div>
+</div>
+<div id="projects">
+    <div class="container">
+        <h1 class="sub-title">My Projects</h1>
+
+        <div class="project-list">
+
+            <!-- Project 1 -->
+            <div class="project">
+
+    <img src="images/w2.png" alt="Sign Language Detector"   onclick="openModal(this)">
+
+    <div class="project-content">
+        <h2>Sign Language Detector</h2>
+        <p>
+            A machine learning system that detects and interprets sign language
+            gestures using real-time computer vision.
+        </p>
+        <span>Python • OpenCV • Machine Learning</span>
+        <div class="project-links">
+    <a href="https://github.com/mhamir10/sign-language-detector-" target="_blank" class="github-btn">
+        View on GitHub
+    </a>
+</div>
+    </div>
+
+</div>
+
+
+<div class="project">
+
+    <img src="images/w1.png" alt="Eye Disease Detection"  onclick="openModal(this)">
+
+    <div class="project-content">
+        <h2>Eye Disease Detection</h2>
+        <p>
+            A deep learning based web application that predicts eye diseases
+            through image analysis with interactive UI.
+        </p>
+        <span>Python • HTML • CSS • Deep Learning</span>
+        <a href="https://github.com/mhamir10/eye-disease-detection" target="_blank" class="github-btn">
+        View on GitHub
+    </a>
+    </div>
+
+</div>
+
+
+<div class="project">
+
+    <img src="images/w3.webp" alt="Chat Application" onclick="openModal(this)">
+
+    <div class="project-content">
+        <h2>Chatting Application</h2>
+        <p>
+            A real-time chatting application developed using Java
+            with socket programming.
+        </p>
+        <span>Java • Socket Programming</span>
+        <a href="https://github.com/mhamir10/sign-language-detector-" target="_blank" class="github-btn">
+        View on GitHub
+    </a>
+    </div>
+
+</div>
+
+
+<div class="project">
+
+    <img src="images/w4.png" alt="Travel and Tourism Management" onclick="openModal(this)">
+
+    <div class="project-content">
+        <h2>Travel & Tourism Management</h2>
+        <p>
+            A responsive website for managing travel packages,
+            bookings, and destinations.
+        </p>
+        <span>HTML • CSS</span>
+        <a href="https://github.com/mhamir10/sign-language-detector-" target="_blank" class="github-btn">
+        View on GitHub
+    </a>    
+    </div>
+
+</div>
+
+        </div>
+    </div>
+</div>
+<!-- Image Modal -->
+<div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="expandedImg">
+</div>
+
+<!-- ================= ACHIEVEMENTS SECTION ================= -->
+<div id="achievements">
+    <div class="container">
+        <h1 class="sub-title">Achievements</h1>
+
+        <div class="timeline">
+
+            <!-- Achievement 1 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="achievement-header">
+                        <h2>Best Project Award</h2>
+                        <span>17th July 2025</span>
+                    </div>
+                    <p>
+                        Received the Best University Project Award for the
+                        Integrated Project Design course.
+                    </p>
+
+                    <img src="images/4.jpeg"
+                         alt="Best Project Award"
+                         onclick="openModal(this)">
+                    <img src="images/3.jpeg"
+                         alt="Best Project Award"
+                         onclick="openModal(this)">
+                </div>
+            </div>
+
+            <!-- Achievement 2 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="achievement-header">
+                        <h2>University Activation Program</h2>
+                        <span>2025</span>
+                    </div>
+                    <p>
+                        Certificate of Completion for active participation
+                        in University Activation Program 2025.
+                    </p>
+
+                    <img src="images/1.jpeg"
+                         alt="University Activation"
+                         onclick="openModal(this)">
+                </div>
+            </div>
+
+            <!-- Achievement 3 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="achievement-header">
+                        <h2>Certificate of Participation</h2>
+                        <span>2025</span>
+                    </div>
+                    <p>
+                        Participated in RUEC 1st International Research
+                        Conference 2025.
+                    </p>
+
+                    <img src="images/2.jpeg"
+                         alt="Conference Certificate"
+                         onclick="openModal(this)">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="contact-left">
+                <h1 class="sub-title">Contact Me</h1>
+                <p>Feel free to reach out to me for any inquiries or collaborations!</p>
+                <p><i class="fa-solid fa-envelope"></i> aramir7678@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> +8801317457224</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1AsFAr9uxH/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                    <a href=https://www.instagram.com/mhamir_10?igsh=MTh2bjBmOGw4b3p3ag==" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/kazi-amir-hamza-b82140263/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/mhamir10" target="_blank"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <a href="images/Amir CV.pdf" class="btn btn2" download>Download CV</a>
+            </div>
+            <div class="contact-right">
+                <form>
+                    <input type="" name="Name" placeholder="Your Name" required>
+                    <input type="email" name="Email" placeholder="Your Email" required>
+                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                    <button type="submit" class="btn btn2">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2024 Kazi Amir Hamza. All rights reserved.</p>
+    </div>
+
+</div>
+
+<script>
+    function openModal(img) {
+    document.getElementById("imageModal").style.display = "block";
+    document.getElementById("expandedImg").src = img.src;
+}
+
+function closeModal() {
+    document.getElementById("imageModal").style.display = "none";
+}
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+    
+    function opentab(tabname){
+        for(tablink of tablinks){
+            tablink.classList.remove("active-link");
+        }
+        for(tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+        }
+        event.currentTarget.classList.add("active-link");
+        document.getElementById(tabname).classList.add("active-tab");
+    }
+</script>
+</body>
+</html>

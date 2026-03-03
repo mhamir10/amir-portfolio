@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Personal Info</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *{
+            margin: 10px 10px 10px 10px;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+        }
+        body{
+            background: #080808;
+            color: #fff;
+        }
+        
+        .container{
+            padding: 10px 10%;
+        }
+        
+        .sub-title{
+            font-size: 60px;
+            font-weight: 600;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .sub-title span{
+            color: #ff004f;
+        }
+        
+        /* About Section */
+        #about{
+            padding: 80px 0;
+            color: #ababab;
+        }
+        .row{
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .about-col-1{
+            flex-basis: 35%;
+        }
+        .about-col-1 img{
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #ff004f;
+            transition: 0.5s ease;
+        }
+        .about-col-1 img:hover{
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 0, 79, 0.5);
+        }
+        .about-col-2{
+            flex-basis: 60%;
+        }
+        
+        .about-col-2 p{
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        /* Tab Styles */
+        .tab-titles{
+            display: flex;
+            margin: 40px 0 30px;
+        }
+        .tab-links{
+            margin-right: 50px;
+            font-size: 22px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            color: #fff;
+        }
+        .tab-links::after{
+            content: '';
+            width: 0;
+            height: 3px;
+            background: #ff004f;
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            transition: 0.5s;
+        }
+        .tab-links.active-link::after{
+            width: 100%;
+        }
+        .tab-contents{
+            display: none;
+            list-style: none;
+            margin: 20px 0;
+        }
+        .tab-contents.active-tab{
+            display: block;
+        }
+        
+        .tab-contents ul li{
+            list-style: none;
+            margin: 15px 0;
+            color: #ccc;
+            font-size: 18px;
+        }
+        
+        .tab-contents ul li span{
+            color: #ff004f;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        /* Hometown Section */
+        #hometown{
+            padding: 60px 0;
+        }
+        
+        .hometown-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .hometown-card{
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            transition: 0.4s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .hometown-card:hover{
+            transform: translateY(-10px);
+            background: #1a1a1a;
+            border-bottom: 3px solid #ff004f;
+            box-shadow: 0 10px 30px rgba(255, 0, 79, 0.2);
+        }
+        
+        .hometown-card h3{
+            color: #ff004f;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .hometown-card p{
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .hometown-stats{
+            margin-top: 20px;
+        }
+        
+        .stat-item{
+            margin-bottom: 15px;
+        }
+        
+        .stat-label{
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .stat-bar{
+            width: 100%;
+            height: 8px;
+            background: #222;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .stat-fill{
+            height: 100%;
+            background: #ff004f;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        /* Activities Section */
+        #activities{
+            padding: 60px 0;
+        }
+        
+        .activities-container{
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .activity-box{
+            flex: 1 1 300px;
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            transition: 0.3s ease;
+            text-align: center;
+        }
+        
+        .activity-box:hover{
+            transform: translateY(-5px);
+            background: #1a1a1a;
+            box-shadow: 0 5px 20px rgba(255, 0, 79, 0.2);
+        }
+        
+        .activity-icon{
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #ff004f;
+        }
+        
+        .activity-box h3{
+            color: #ff004f;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .activity-box p{
+            color: #ccc;
+            line-height: 1.8;
+        }
+        
+        .activity-list{
+            text-align: left;
+            margin-top: 15px;
+        }
+        
+        .activity-list li{
+            list-style: none;
+            margin: 10px 0;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .activity-list li::before{
+            content: "•";
+            color: #ff004f;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        /* Travel Section */
+        #travel{
+            padding: 60px 0;
+        }
+        
+        .travel-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .travel-card{
+            background: #111;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            position: relative;
+        }
+        
+        .travel-card:hover{
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 79, 0.3);
+        }
+        
+        .travel-img{
+            height: 200px;
+            background: linear-gradient(135deg, #ff004f, #b3003b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            transition: 0.5s ease;
+        }
+        
+        .travel-card:hover .travel-img{
+            transform: scale(1.05);
+        }
+        
+        .travel-info{
+            padding: 20px;
+        }
+        
+        .travel-info h3{
+            color: #ff004f;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .travel-info p{
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .travel-date{
+            display: inline-block;
+            padding: 5px 10px;
+            background: #222;
+            color: #ff004f;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        /* Timeline Section */
+        #journey{
+            padding: 60px 0;
+        }
+        
+        .timeline{
+            position: relative;
+            margin-top: 40px;
+            padding-left: 30px;
+            border-left: 3px solid #ff004f;
+        }
+        
+        .timeline-item{
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .timeline-dot{
+            position: absolute;
+            left: -11px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            background: #ff004f;
+            border-radius: 50%;
+            transition: 0.3s ease;
+        }
+        
+        .timeline-item:hover .timeline-dot{
+            transform: scale(1.3);
+            box-shadow: 0 0 15px #ff004f;
+        }
+        
+        .timeline-content{
+            background: #111;
+            padding: 25px;
+            border-radius: 10px;
+            transition: 0.3s ease;
+        }
+        
+        .timeline-content:hover{
+            background: #1a1a1a;
+            transform: translateX(10px);
+        }
+        
+        .achievement-header{
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-header h2{
+            font-size: 24px;
+            color: #ff004f;
+        }
+        
+        .achievement-header span{
+            color: #ababab;
+            font-size: 16px;
+        }
+        
+        .timeline-content p{
+            color: #ccc;
+            line-height: 1.8;
+        }
+        
+        /* Fun Facts Section */
+        #funfacts{
+            padding: 60px 0;
+        }
+        
+        .facts-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .fact-item{
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .fact-item:hover{
+            transform: translateY(-5px);
+            background: #1a1a1a;
+            border-color: #ff004f;
+        }
+        
+        .fact-icon{
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #ff004f;
+        }
+        
+        .fact-item h3{
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        
+        .fact-item p{
+            color: #ff004f;
+            font-size: 18px;
+        }
+        
+        /* Navigation Button */
+        .nav-button{
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .btn{
+            display: inline-block;
+            padding: 14px 40px;
+            background: #ff004f;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            border: 2px solid #ff004f;
+        }
+        
+        .btn:hover{
+            background: transparent;
+            color: #ff004f;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255, 0, 79, 0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px){
+            .sub-title{
+                font-size: 40px;
+            }
+            .about-col-1, .about-col-2{
+                flex-basis: 100%;
+            }
+            .tab-links{
+                font-size: 18px;
+                margin-right: 20px;
+            }
+        }
+        
+        /* Header for this page */
+        .page-header{
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #ff004f;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1{
+            font-size: 48px;
+            color: #fff;
+        }
+        
+        .page-header h1 span{
+            color: #ff004f;
+        }
+        
+        .page-header p{
+            color: #ababab;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>✨ <span>Personal</span> Journey ✨</h1>
+            <p>Discover the story behind the developer</p>
+        </div>
+        
+        <!-- About Section with Tabs -->
+        <div id="about">
+            <h1 class="sub-title">About <span>Me</span></h1>
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="images/profile.jpeg" alt="Profile">
+                </div>
+                <div class="about-col-2">
+                    <p>Hi, I'm Amir, a passionate Computer Science student who genuinely enjoys exploring software development and modern technology. 
+                        I love turning creative ideas into real, user-friendly digital solutions through clean and efficient code. For me, coding isn’t just about writing programs — 
+                        it’s about solving problems and building something meaningful.
+</p>
+                    
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('hometown-tab')">Hometown</p>
+                        <p class="tab-links" onclick="opentab('activities-tab')">Activities</p>
+                        <p class="tab-links" onclick="opentab('travel-tab')">Travels</p>
+                    </div>
+                    
+                    <!-- Hometown Tab -->
+                    <div class="tab-contents active-tab" id="hometown-tab">
+                        <ul>
+                            <li><span>📍 Brahmanbaria</span><br>A historic district in eastern Bangladesh, known for its rich cultural heritage, 
+                                spiritual significance, and the majestic Titas River flowing through its heart.</li>
+                            <li><span>🍛 Famous Food</span><br>Traditional Bengali cuisine, fresh river fish (especially from the Titas), 
+                                Mezbani beef during special occasions, and local sweets like Chomchom and Rasmalai.</li>
+                            <li><span>🌊 Nearby Places</span><br>Titas River – Lifeline of Brahmanbaria, inspiration for literature and film,
+                            <br>Comilla – Nearby city with rich history and archaeological sites</li>
+                            <li><span>🏠 Love for Hometown</span><br>100% proud to be from Brahmanbaria! The land of rivers, spirituality, and cultural pride holds a special place in my heart.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Activities Tab -->
+                    <div class="tab-contents" id="activities-tab">
+                        <ul>
+                            <li><span>💻 Coding</span><br>1000+ hours of development and learning</li>
+                            <li><span>📚 Reading</span><br>Tech blogs, books, and articles</li>
+                            <li><span>🏃 Exercise</span><br>Morning walks and fitness</li>
+                            <li><span>🎮 Gaming</span><br>Strategy and RPG games</li>
+                            <li><span>🎵 Music</span><br>Lofi, classical, and instrumental</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Travel Tab -->
+                    <div class="tab-contents" id="travel-tab">
+                       <p>"Traveling is more than just visiting new places — it's about collecting moments, not things. Every journey teaches me something new about the world and myself. From the hills of Bandarban to the beaches of Cox's Bazar, I find joy in exploring the beauty of Bangladesh and beyond."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hometown Details Section -->
+        <div id="hometown">
+    <h1 class="sub-title">My <span>Hometown</span></h1>
+    <div class="hometown-grid">
+        <div class="hometown-card">
+            <h3>📍 Brahmanbaria</h3>
+            <p>A historic district in eastern Bangladesh, known for its rich cultural heritage, spiritual significance, and the majestic Titas River flowing through its heart. The land of rivers, spirituality, and cultural pride.</p>
+            
+            <!-- Image Gallery Section -->
+            <div class="gallery-preview" onclick="openGallery()">
+                <div class="preview-overlay">
+                    <span>📸 View Gallery</span>
+                </div>
+                <div class="preview-images">
+                    <img src="https://via.placeholder.com/100x100/ff004f/fff?text=Titas+River" alt="Titas River">
+                    <img src="https://via.placeholder.com/100x100/ff004f/fff?text=Arifil" alt="Arifil">
+                    <img src="https://via.placeholder.com/100x100/ff004f/fff?text=Kasba" alt="Kasba">
+                    <img src="https://via.placeholder.com/100x100/ff004f/fff?text=Comilla" alt="Comilla">
+                    <div class="more-images">+4</div>
+                </div>
+            </div>
+            
+            <div class="hometown-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Pride Level</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Cultural Heritage</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 98%"></div></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Natural Beauty</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 95%"></div></div>
+                </div>
+            </div>
+            
+            <div class="nearby-places-mini">
+                <h4>🌄 Nearby:</h4>
+                <p>Titas River • Arifil • Kasba • Comilla</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Gallery Modal -->
+<div id="galleryModal" class="modal">
+    <span class="close" onclick="closeGallery()">&times;</span>
+    <div class="modal-content">
+        <div class="gallery-header">
+            <h2>📍 Brahmanbaria Gallery</h2>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Titas+River" alt="Titas River">
+                <p>Titas River - Lifeline of Brahmanbaria</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Arifil" alt="Arifil">
+                <p>Arifil - Scenic river viewpoint</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Kasba" alt="Kasba">
+                <p>Kasba - Historical landmarks</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Comilla" alt="Comilla">
+                <p>Comilla - Archaeological sites</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Brahmanbaria+City" alt="Brahmanbaria City">
+                <p>Brahmanbaria City - Cultural hub</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Local+Culture" alt="Local Culture">
+                <p>Traditional culture and heritage</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Festivals" alt="Festivals">
+                <p>Colorful festivals and celebrations</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300/ff004f/fff?text=Local+Food" alt="Local Food">
+                <p>Famous local cuisine</p>
+            </div>
+        </div>
+    </div>
+</div>
+                
+               <div class="hometown-card">
+    <h3>🍛 Famous Foods of Brahmanbaria</h3>
+    <p>Brahmanbaria is famous for its traditional Bengali cuisine, especially fresh river fish from the Titas River and authentic sweetmeats that have been cherished for generations.</p>
+    
+    <!-- Food Gallery Grid -->
+    <div class="food-gallery">
+        <div class="food-item">
+            <div class="food-img" style="background-image: url('https://via.placeholder.com/200x150/ff004f/fff?text=Titas+Ilish')">
+                <span class="food-name">Titas Ilish</span>
+            </div>
+            <p>Fresh Hilsa from Titas River</p>
+        </div>
+        
+        <div class="food-item">
+            <div class="food-img" style="background-image: url('https://via.placeholder.com/200x150/ff004f/fff?text=Chomchom')">
+                <span class="food-name">Chomchom</span>
+            </div>
+            <p>Famous Brahmanbaria Sweet</p>
+        </div>
+        
+        <div class="food-item">
+            <div class="food-img" style="background-image: url('https://via.placeholder.com/200x150/ff004f/fff?text=Rasmalai')">
+                <span class="food-name">Rasmalai</span>
+            </div>
+            <p>Creamy Rasmalai Delight</p>
+        </div>
+        
+        <div class="food-item">
+            <div class="food-img" style="background-image: url('https://via.placeholder.com/200x150/ff004f/fff?text=Mezbani')">
+                <span class="food-name">Mezbani Beef</span>
+            </div>
+            <p>Special Occasion Dish</p>
+        </div>
+        
+        <div class="food-item">
+            <div class="food-img" style="background-image: url('https://via.placeholder.com/200x150/ff004f/fff?text=River+Fish')">
+                <span class="food-name">River Fish</span>
+            </div>
+            <p>Fresh Titas River Catch</p>
+        </div>
+        
+        <div class="food-item">
+            <div class="food-img" style="background-image: url('https://via.placeholder.com/200x150/ff004f/fff?text=Mishti+Doi')">
+                <span class="food-name">Mishti Doi</span>
+            </div>
+            <p>Sweet Yogurt Special</p>
+        </div>
+    </div>
+    
+    <!-- Food List -->
+    <ul style="color: #ccc; margin-top: 20px;">
+        <li><strong>Titas Ilish</strong> – Famous hilsa fish from Titas River</li>
+        <li><strong>Chomchom</strong> – World-famous Brahmanbaria sweet</li>
+        <li><strong>Rasmalai</strong> – Creamy cottage cheese dessert</li>
+        <li><strong>Mezbani Beef</strong> – Traditional spicy beef curry</li>
+        <li><strong>Fresh River Fish</strong> – Various fish from Titas River</li>
+        <li><strong>Mishti Doi</strong> – Caramelized sweet yogurt</li>
+    </ul>
+</div>
+          
+        <!-- Activities Section -->
+        <div id="activities">
+            <h1 class="sub-title">Daily <span>Activities</span></h1>
+            <div class="activities-container">
+                <div class="activity-box">
+                    <div class="activity-icon">💻</div>
+                    <h3>Coding</h3>
+                    <div class="activity-list">
+                        <li>Web Development projects</li>
+                        <li>Learning new technologies</li>
+                        <li>Problem solving</li>
+                        <li>Open source contribution</li>
+                    </div>
+                </div>
+                
+                <div class="activity-box">
+                    <div class="activity-icon">📚</div>
+                    <h3>Learning</h3>
+                    <div class="activity-list">
+                        <li>Tech blogs reading</li>
+                        <li>Online courses</li>
+                        <li>Documentation study</li>
+                        <li>Book reading</li>
+                    </div>
+                </div>
+                
+                <div class="activity-box">
+                    <div class="activity-icon">🏃</div>
+                    <h3>Health</h3>
+                    <div class="activity-list">
+                        <li>Morning walks</li>
+                        <li>Exercise & fitness</li>
+                        <li>Meditation</li>
+                        <li>Healthy lifestyle</li>
+                    </div>
+                </div>
+                
+                <div class="activity-box">
+                    <div class="activity-icon">🎮</div>
+                    <h3>Entertainment</h3>
+                    <div class="activity-list">
+                        <li>Gaming (RPG/Strategy)</li>
+                        <li>Music (Lofi/Classical)</li>
+                        <li>Movies & series</li>
+                        <li>Travel vlogs</li>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Travel Section -->
+      <div id="travel">
+    <h1 class="sub-title">Travel <span>& Tours</span></h1>
+    <div class="travel-grid">
+        <!-- Bandarban -->
+        <div class="travel-card">
+            <div class="travel-img" id="bandarban-img" style="background-image: url('images/bandarban.jpeg')" onclick="toggleOverlay('bandarban')">
+             <span class="img-overlay" id="bandarban-overlay">🏔️</span>   
+            </div>
+            <div class="travel-info">
+                <h3>Bandarban</h3>
+                <p>Hill district with beautiful mountains and waterfalls. Visited in 2023.</p>
+                <span class="travel-date">December 2023</span>
+            </div>
+        </div>
+        
+        <!-- Cox's Bazar -->
+        <div class="travel-card">
+            <div class="travel-img" id="coxs-img" style="background-image: url('images/coxs.jpeg')" onclick="toggleOverlay('coxs')">
+                <span class="img-overlay" id="coxs-overlay">🌊</span>
+            </div>
+            <div class="travel-info">
+                <h3>Cox's Bazar</h3>
+                <p>World's longest sea beach. Multiple visits in 2022 & 2023.</p>
+                <span class="travel-date">Summer 2023</span>
+            </div>
+        </div>
+        
+        <!-- Shitakunda -->
+        <div class="travel-card">
+            <div class="travel-img" id="shitakunda-img" style="background-image: url('images/shitakunda.jpeg')" onclick="toggleOverlay('shitakunda')">
+                <span class="img-overlay" id="shitakunda-overlay">☁️</span>
+            </div>
+            <div class="travel-info">
+                <h3>Shitakunda</h3>
+                <p>Scenic hill area with waterfalls and green landscapes. Visited in 2022.</p>
+                <span class="travel-date">October 2022</span>
+            </div>
+        </div>
+        
+        <!-- Saint Martin -->
+        <div class="travel-card">
+            <div class="travel-img" id="saintmartin-img" style="background-image: url('images/saint.jpeg')" onclick="toggleOverlay('saintmartin')">
+                <span class="img-overlay" id="saintmartin-overlay">🏝️</span>
+            </div>
+            <div class="travel-info">
+                <h3>Saint Martin</h3>
+                <p>Coral island in the Bay of Bengal. Visited in 2021.</p>
+                <span class="travel-date">Winter 2021</span>
+            </div>
+        </div>
+        
+        <!-- Sylhet -->
+        <div class="travel-card">
+            <div class="travel-img" id="sylhet-img" style="background-image: url('images/sylhet.jpeg')" onclick="toggleOverlay('sylhet')">
+                <span class="img-overlay" id="sylhet-overlay">🌿</span>
+            </div>
+            <div class="travel-info">
+                <h3>Sylhet</h3>
+                <p>Tea gardens and natural beauty. Explored in 2021.</p>
+                <span class="travel-date">Spring 2021</span>
+            </div>
+        </div>
+        
+        <!-- Rangamati -->
+        <div class="travel-card">
+            <div class="travel-img" id="rangamati-img" style="background-image: url('images/rangamati.jpeg')" onclick="toggleOverlay('rangamati')">
+                <span class="img-overlay" id="rangamati-overlay">🗻</span>
+            </div>
+            <div class="travel-info">
+                <h3>Rangamati</h3>
+                <p>Lake city with Kaptai lake. Traveled in 2020.</p>
+                <span class="travel-date">Winter 2020</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Image Overlay Modal -->
+<div id="fullImageModal" class="full-image-modal" onclick="closeFullImage()">
+    <span class="close-modal">&times;</span>
+    <img id="fullImage" class="full-image-content" src="" alt="Full View">
+    <div class="image-caption" id="imageCaption"></div>
+</div>
+        
+        <!-- Journey Timeline -->
+        <div id="journey">
+            <h1 class="sub-title">Life <span>Timeline</span></h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="achievement-header">
+                            <h2>🚀 Full-stack Developer</h2>
+                            <span>2024</span>
+                        </div>
+                        <p>Working on exciting web development projects and exploring AI/ML technologies. Building real-world applications and improving skills daily.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="achievement-header">
+                            <h2>🏆 10+ Projects Completed</h2>
+                            <span>2023</span>
+                        </div>
+                        <p>Successfully built and deployed multiple web applications and machine learning models. Gained hands-on experience with modern technologies.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="achievement-header">
+                            <h2>✈️ Sajek Valley Trip</h2>
+                            <span>2022</span>
+                        </div>
+                        <p>First trip to the clouds at Sajek Valley. An unforgettable experience exploring the beauty of Bangladesh.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="achievement-header">
+                            <h2>💡 Started Coding</h2>
+                            <span>2021</span>
+                        </div>
+                        <p>Began the programming journey. Fell in love with coding and decided to pursue a career in software development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fun Facts -->
+        <div id="funfacts">
+            <h1 class="sub-title">Fun <span>Facts</span></h1>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <div class="fact-icon">☕</div>
+                    <h3>5+</h3>
+                    <p>Cups of coffee daily</p>
+                </div>
+                
+                <div class="fact-item">
+                    <div class="fact-icon">🌍</div>
+                    <h3>10+</h3>
+                    <p>Places visited</p>
+                </div>
+                
+                <div class="fact-item">
+                    <div class="fact-icon">💻</div>
+                    <h3>1000+</h3>
+                    <p>Coding hours</p>
+                </div>
+                
+                <div class="fact-item">
+                    <div class="fact-icon">🎵</div>
+                    <h3>24/7</h3>
+                    <p>Music lover</p>
+                </div>
+                
+                <div class="fact-item">
+                    <div class="fact-icon">📸</div>
+                    <h3>500+</h3>
+                    <p>Travel photos</p>
+                </div>
+                
+                <div class="fact-item">
+                    <div class="fact-icon">🍛</div>
+                    <h3>100%</h3>
+                    <p>Food enthusiast</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Button (Centered) -->
+        <div class="nav-button">
+            <a href="amir.html" class="btn">← Back to Home</a>
+        </div>
+    </div>
+    
+    <script>
+        // Tab functionality
+        function opentab(tabname){
+            let tablinks = document.getElementsByClassName("tab-links");
+            let tabcontents = document.getElementsByClassName("tab-contents");
+            
+            for(let tablink of tablinks){
+                tablink.classList.remove("active-link");
+            }
+            for(let tabcontent of tabcontents){
+                tabcontent.classList.remove("active-tab");
+            }
+            
+            event.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab");
+        }
+         function openGallery() {
+        document.getElementById('galleryModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeGallery() {
+        document.getElementById('galleryModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        let modal = document.getElementById('galleryModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    // Add full image view functionality
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+        img.onclick = function() {
+            let fullView = document.createElement('div');
+            fullView.className = 'full-image-view';
+            fullView.innerHTML = `
+                <span class="full-image-close" onclick="this.parentElement.remove()">&times;</span>
+                <img src="${this.src}" alt="${this.alt}">
+            `;
+            document.body.appendChild(fullView);
+            document.body.style.overflow = 'hidden';
+        }
+    });
+    // Toggle overlay on image click
+    function toggleOverlay(location) {
+        let overlay = document.getElementById(location + '-overlay');
+        
+        // Toggle active class
+        overlay.classList.toggle('active-overlay');
+        
+        // If overlay is active, show full image
+        if (overlay.classList.contains('active-overlay')) {
+            let imgElement = document.getElementById(location + '-img');
+            let imgUrl = window.getComputedStyle(imgElement).backgroundImage.slice(5, -2);
+            let locationName = location.charAt(0).toUpperCase() + location.slice(1);
+            
+            // Set full image modal content
+            document.getElementById('fullImage').src = imgUrl;
+            document.getElementById('imageCaption').innerHTML = locationName + ' - Click image to close';
+            
+            // Show modal
+            document.getElementById('fullImageModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    
+    // Close full image modal
+    function closeFullImage() {
+        document.getElementById('fullImageModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+        
+        // Remove all active overlays
+        let overlays = document.querySelectorAll('.img-overlay');
+        overlays.forEach(overlay => {
+            overlay.classList.remove('active-overlay');
+        });
+    }
+    
+    // Close modal when clicking on the image (toggle off)
+    document.getElementById('fullImage').onclick = function(event) {
+        event.stopPropagation();
+        closeFullImage();
+    }
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeFullImage();
+        }
+    });
+    </script>
+</body>
+</html>
